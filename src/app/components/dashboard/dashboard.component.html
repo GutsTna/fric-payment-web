@@ -1,0 +1,32 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <h1>Tableau de Bord</h1>
+    <button class="refresh-btn" (click)="refreshData()">Actualiser</button>
+  </div>
+  
+  <div class="total-balance-card">
+    <h2>Solde Total</h2>
+    <p class="balance-amount">{{ totalBalance | number }} FCFA</p>
+  </div>
+  
+  <div class="accounts-grid">
+    <div class="account-card" *ngFor="let account of accounts">
+      <div class="account-header">
+        <h3 class="account-type">{{ account.type }}</h3>
+        <span class="account-id">{{ account.id }}</span>
+      </div>
+      <div class="account-balance">
+        <p class="balance-label">Solde disponible</p>
+        <p class="balance-amount">{{ account.balance | number }} {{ account.currency }}</p>
+      </div>
+      <div class="account-actions">
+        <button class="btn transactions-btn" (click)="viewTransactions(account.id)">
+          Voir transactions
+        </button>
+        <button class="btn transfer-btn" (click)="makeTransfer(account.id)">
+          Faire un virement
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

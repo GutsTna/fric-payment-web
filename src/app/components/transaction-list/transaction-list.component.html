@@ -1,0 +1,17 @@
+<!-- transaction-list.component.html -->
+<mat-form-field>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Rechercher">
+</mat-form-field>
+
+<table mat-table [dataSource]="dataSource" matSort>
+  <!-- colonnes -->
+</table>
+<mat-paginator [pageSizeOptions]="[5, 10, 20]"></mat-paginator>
+
+<div *ngIf="isLoading" class="loading-spinner">
+  <mat-spinner></mat-spinner>
+</div>
+
+<div *ngIf="!isLoading && dataSource.data.length === 0" class="empty-state">
+  <p>Aucune transaction trouvée</p>
+</div>

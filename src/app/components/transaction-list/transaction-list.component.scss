@@ -1,0 +1,26 @@
+// transaction-list.component.scss
+.transaction-table {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+// Styles responsives
+@media (max-width: 768px) {
+  .transaction-table {
+    overflow-x: auto;
+    display: block;
+    
+    .mat-table {
+      min-width: 600px; // Largeur minimale pour garder la lisibilité
+    }
+  }
+  
+  .filter-container {
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    mat-form-field {
+      width: 100%;
+    }
+  }
+}

@@ -1,1 +1,105 @@
-/* You can add global styles to this file, and also import other style files */
+/* Variables SCSS */
+$primary-color: #3498db;
+$error-color: #f44336;
+$text-color: #2c3e50;
+$font-family: 'Roboto', sans-serif;
+
+/* Import de la police Roboto */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+/* Reset et styles de base */
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+body { 
+  font-family: $font-family;
+  color: $text-color;
+  line-height: 1.6;
+  background-color: #f5f5f5;
+}
+
+/* Snackbar d'erreur */
+.error-snackbar {
+  background-color: $error-color !important;
+  color: white !important;
+  
+  .mat-simple-snackbar-action {
+    color: white !important;
+  }
+}
+
+/* Styles pour les tables de transactions */
+.transaction-table {
+  width: 100%;
+  margin: 1rem 0;
+  border-collapse: collapse;
+  
+  th, td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  
+  th {
+    background-color: #f5f5f5;
+    font-weight: 500;
+  }
+}
+
+/* Styles responsives */
+@media (max-width: 768px) {
+  .transaction-table {
+    overflow-x: auto;
+    display: block;
+    
+    .mat-table {
+      min-width: 600px;
+    }
+  }
+  
+  .filter-container {
+    flex-direction: column;
+    gap: 0.5rem;
+    
+    mat-form-field {
+      width: 100%;
+    }
+  }
+}
+
+/* Classes utilitaires */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.mb-2 { margin-bottom: 1rem; }
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

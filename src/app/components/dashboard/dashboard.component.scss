@@ -1,0 +1,187 @@
+// Variables de couleurs
+$primary-color: #8A2BE2; // Violet
+$secondary-color: #FF00FF; // Magenta
+$background-color: #F8F9FA;
+$card-background: #FFFFFF;
+$text-primary: #212529;
+$text-secondary: #6C757D;
+$success-color: #28a745;
+$border-color: #E9ECEF;
+
+// Mixins pour les dégradés
+@mixin primary-gradient {
+  background: linear-gradient(135deg, $primary-color 0%, lighten($primary-color, 15%) 100%);
+}
+
+@mixin secondary-gradient {
+  background: linear-gradient(135deg, $secondary-color 0%, lighten($secondary-color, 15%) 100%);
+}
+
+// Styles pour le tableau de bord
+.dashboard-container {
+  padding: 1.5rem;
+  background-color: $background-color;
+  min-height: 100vh;
+  
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    
+    h1 {
+      color: $text-primary;
+      font-weight: 600;
+      margin: 0;
+    }
+    
+    .refresh-btn {
+      background-color: transparent;
+      border: 1px solid $primary-color;
+      color: $primary-color;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        background-color: $primary-color;
+        color: white;
+      }
+    }
+  }
+  
+  .total-balance-card {
+    @include primary-gradient;
+    border-radius: 12px;
+    padding: 1.5rem;
+    color: white;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 12px rgba(138, 43, 226, 0.2);
+    
+    h2 {
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0 0 0.5rem 0;
+      opacity: 0.9;
+    }
+    
+    .balance-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+    }
+  }
+  
+  .accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    
+    .account-card {
+      background-color: $card-background;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+      
+      .account-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 1rem;
+        
+        .account-type {
+          font-weight: 600;
+          color: $text-primary;
+          font-size: 1.1rem;
+          margin: 0;
+        }
+        
+        .account-id {
+          color: $text-secondary;
+          font-size: 0.8rem;
+          background-color: lighten($background-color, 2%);
+          padding: 0.25rem 0.5rem;
+          border-radius: 4px;
+        }
+      }
+      
+      .account-balance {
+        margin-bottom: 1.5rem;
+        
+        .balance-label {
+          font-size: 0.9rem;
+          color: $text-secondary;
+          margin: 0 0 0.25rem 0;
+        }
+        
+        .balance-amount {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: $text-primary;
+          margin: 0;
+        }
+      }
+      
+      .account-actions {
+        display: flex;
+        gap: 0.75rem;
+        
+        .btn {
+          flex: 1;
+          padding: 0.6rem 1rem;
+          border-radius: 6px;
+          border: none;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          text-align: center;
+          text-decoration: none;
+          display: inline-block;
+          
+          &.transactions-btn {
+            background-color: lighten($background-color, 2%);
+            color: $text-primary;
+            border: 1px solid $border-color;
+            
+            &:hover {
+              background-color: darken($background-color, 2%);
+            }
+          }
+          
+          &.transfer-btn {
+            @include secondary-gradient;
+            color: white;
+            
+            &:hover {
+              box-shadow: 0 4px 8px rgba(255, 0, 255, 0.3);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 1rem;
+    
+    .accounts-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .total-balance-card {
+      .balance-amount {
+        font-size: 1.75rem;
+      }
+    }
+  }
+}

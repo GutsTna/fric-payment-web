@@ -1,0 +1,144 @@
+<div class="transfer-container">
+  <div class="transfer-header">
+    <h1>Effectuer un Virement</h1>
+    <p>Transférez de l'argent vers un autre compte</p>
+  </div>
+
+  <!-- Success Message -->
+  <div *ngIf="successMessage" class="success-message">
+    <p>{{ successMessage }}</p>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-message">
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement des comptes...</p>
+  </div>
+
+  <!-- Transfer Form -->
+  <form *ngIf="!isLoading" (ngSubmit)="showConfirmModal()" class="transfer-form">
+    <div class="form-group">
+      <label for="fromAccount">Compte source *</label>
+      <select
+        id="fromAccount"
+        [(ngModel)]="transferData.fromAccountId"
+        name="fromAccountId"
+        required
+        class="form-input">
+        <option *ngFor="let account of accounts" [value]="account.id">
+          {{ account.type === 'current' ? 'Compte Courant' : 'Compte Épargne' }} - 
+          {{ formatBalance(account.balance) }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="toAccountNumber">Numéro de compte bénéficiaire *</label>
+      <input
+        type="text"
+        id="toAccountNumber"
+        [(ngModel)]="transferData.toAccountNumber"
+        name="toAccountNumber"
+        placeholder="Entrez le numéro de compte"
+        required
+        minlength="10"
+        class="form-input">
+    </div>
+
+    <div class="form-group">
+      <label for="amount">Montant *</label>
+      <input
+        type="number"
+        id="amount"
+        [(ngModel)]="transferData.amount"
+        (input)="onAmountInput()"
+        name="amount"
+        placeholder="0.00"
+        required
+        min="1"
+        [max]="getAccountBalance(transferData.fromAccountId)"
+        class="form-input">
+      <span class="currency">XAF</span>
+      <div class="balance-info">
+        Solde disponible: {{ formatBalance(getAccountBalance(transferData.fromAccountId)) }}
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="note">Note (optionnel)</label>
+      <textarea
+        id="note"
+        [(ngModel)]="transferData.note"
+        name="note"
+        placeholder="Ajoutez une note pour ce virement"
+        rows="3"
+        class="form-textarea"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        (click)="router.navigate(['/dashboard'])"
+        class="btn-cancel">
+        Annuler
+      </button>
+      <button
+        type="submit"
+        [disabled]="isSubmitting"
+        class="btn-submit">
+        {{ isSubmitting ? 'Traitement...' : 'Continuer' }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Confirmation Modal -->
+  <div *ngIf="showConfirmation" class="modal-overlay">
+    <div class="modal-content">
+      <h2>Confirmer le Virement</h2>
+      
+      <div class="confirmation-details">
+        <div class="detail-row">
+          <span class="label">De:</span>
+          <span class="value">
+            {{ getAccountTypeDisplay(transferData.fromAccountId) }}
+          </span>
+        </div>
+        
+        <div class="detail-row">
+          <span class="label">Vers:</span>
+          <span class="value">{{ transferData.toAccountNumber }}</span>
+        </div>
+        
+        <div class="detail-row">
+          <span class="label">Montant:</span>
+          <span class="value amount">{{ formatBalance(transferData.amount || 0) }}</span>
+        </div>
+        
+        <div *ngIf="transferData.note" class="detail-row">
+          <span class="label">Note:</span>
+          <span class="value">{{ transferData.note }}</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button
+          (click)="cancelTransfer()"
+          [disabled]="isSubmitting"
+          class="btn-cancel">
+          Annuler
+        </button>
+        <button
+          (click)="confirmTransfer()"
+          [disabled]="isSubmitting"
+          class="btn-confirm">
+          {{ isSubmitting ? 'Traitement...' : 'Confirmer le virement' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

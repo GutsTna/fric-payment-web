@@ -1,0 +1,101 @@
+<div class="transactions-container">
+  <div class="transactions-header">
+    <h1>Historique des Transactions</h1>
+    <p *ngIf="accountId">Compte: {{ accountId }}</p>
+  </div>
+
+  <!-- Filtres -->
+  <div class="filters-section">
+    <div class="filter-group">
+      <input
+        type="text"
+        [(ngModel)]="searchQuery"
+        (ngModelChange)="onSearchChange()"
+        placeholder="Rechercher une transaction..."
+        class="search-input">
+    </div>
+
+    <div class="filter-group">
+      <select [(ngModel)]="selectedType" (ngModelChange)="onFilterChange()" class="filter-select">
+        <option value="all">Tous les types</option>
+        <option value="credit">Crédits</option>
+        <option value="debit">Débits</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Du:</label>
+      <input
+        type="date"
+        [(ngModel)]="dateRange.start"
+        (ngModelChange)="onFilterChange()"
+        class="date-input">
+    </div>
+
+    <div class="filter-group">
+      <label>Au:</label>
+      <input
+        type="date"
+        [(ngModel)]="dateRange.end"
+        (ngModelChange)="onFilterChange()"
+        class="date-input">
+    </div>
+
+    <button (click)="clearFilters()" class="clear-btn">Effacer</button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement des transactions...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="error-state">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadTransactions()">Réessayer</button>
+  </div>
+
+  <!-- Transactions Table -->
+  <div *ngIf="!isLoading && !errorMessage" class="transactions-table">
+    <div class="table-header">
+      <div class="table-row">
+        <div class="table-cell" (click)="onSort('date')">
+          Date {{ sortField === 'date' ? (sortDirection === 'asc' ? '↑' : '↓') : '' }}
+        </div>
+        <div class="table-cell" (click)="onSort('description')">
+          Description {{ sortField === 'description' ? (sortDirection === 'asc' ? '↑' : '↓') : '' }}
+        </div>
+        <div class="table-cell" (click)="onSort('amount')">
+          Montant {{ sortField === 'amount' ? (sortDirection === 'asc' ? '↑' : '↓') : '' }}
+        </div>
+        <div class="table-cell">Statut</div>
+      </div>
+    </div>
+
+    <div class="table-body">
+      <div *ngFor="let transaction of filteredTransactions" class="table-row">
+        <div class="table-cell">{{ formatDate(transaction.date) }}</div>
+        <div class="table-cell">{{ transaction.description }}</div>
+        <div class="table-cell" [class]="getAmountClass(transaction.amount)">
+          {{ formatAmount(transaction.amount) }}
+        </div>
+        <div class="table-cell">
+          <span class="status-badge" [class]="transaction.status">
+            {{ transaction.status === 'posted' ? 'Traité' : 'En attente' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="filteredTransactions.length === 0" class="empty-state">
+      <p>Aucune transaction trouvée</p>
+    </div>
+  </div>
+
+  <!-- Results Count -->
+  <div *ngIf="!isLoading && !errorMessage" class="results-count">
+    {{ filteredTransactions.length }} transaction(s) trouvée(s)
+  </div>
+</div>
